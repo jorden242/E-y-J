@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para ti ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a0a1e 0%, #2d1b3d 25%, #4a1942 50%, #1a0a2e 75%, #2d1b3d 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Corazones flotando */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            animation: floatHeart linear infinite;
+            color: #ff4d6d;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.5);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Tarjeta principal */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 5, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 45px 40px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 77, 109, 0.15);
+            border: 1px solid rgba(255, 77, 109, 0.3);
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Título */
+        .title {
+            font-size: 30px;
+            color: #ffb3c6;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .title .icon {
+            display: inline-block;
+            animation: pulse 1.8s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.2); }
+        }
+
+        /* Flores */
+        .flowers {
+            font-size: 42px;
+            margin: 15px 0;
+            letter-spacing: 12px;
+        }
+
+        .flowers span {
+            display: inline-block;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flowers span:nth-child(2) { animation-delay: 0.4s; }
+        .flowers span:nth-child(3) { animation-delay: 0.8s; }
+        .flowers span:nth-child(4) { animation-delay: 1.2s; }
+        .flowers span:nth-child(5) { animation-delay: 1.6s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50%      { transform: rotate(5deg); }
+        }
+
+        /* Separador */
+        .divider {
+            width: 80%;
+            height: 2px;
+            margin: 22px auto;
+            background: linear-gradient(90deg, transparent, rgba(255, 77, 109, 0.7), transparent);
+            border-radius: 2px;
+        }
+
+        /* Mensaje */
+        .message {
+            color: #f0e6f6;
+            font-size: 18px;
+            line-height: 1.9;
+            text-align: left;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .message p {
+            margin-bottom: 18px;
+        }
+
+        .message .highlight {
+            color: #ffb3c6;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(255, 77, 109, 0.4);
+        }
+
+        .message .em {
+            color: #d4a0c0;
+            font-style: italic;
+        }
+
+        /* Fecha */
+        .date {
+            margin-top: 25px;
+            font-size: 17px;
+            color: #e0c8d8;
+            letter-spacing: 3px;
+            font-weight: 400;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+
+        .date .name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffb3c6;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+        }
+
+        /* Corazón grande */
+        .big-heart {
+            font-size: 65px;
+            margin-top: 18px;
+            animation: pulse 1.8s ease infinite;
+            filter: drop-shadow(0 4px 20px rgba(255, 51, 102, 0.6));
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 25px 18px; }
+            .title { font-size: 22px; }
+            .message { font-size: 16px; }
+            .big-heart { font-size: 45px; }
+            .flowers { font-size: 32px; letter-spacing: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corazones flotando -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Tarjeta -->
+    <div class="card">
+        <div class="title">
+            <span class="icon">❤️</span> Para ti, mi princesa <span class="icon">❤️</span>
+        </div>
+
+        <div class="flowers">
+            <span>🌸</span>
+            <span>🌷</span>
+            <span>🌹</span>
+            <span>🌻</span>
+            <span>💐</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="message">
+            <p>Hola amorcito <span class="highlight">❤️</span></p>
+
+            <p>Jejej hice esto para ti ❤️</p>
+
+            <p>Sabes mi amor, primero que nada lo siento. Quiero disculparme por todo lo que pasó, por no tratarte bien. Sé que eres una niña tan linda y hermosa que se robó mi corazón. Sé que no soy mucho, pero te juro que yo daría todo de mí.</p>
+
+            <p>Quisiera disculparme por ser malo contigo, si algún día te hice daño. Sé que lo que hecho, hecho está y no puedo arreglar nada. Solo pedirte perdón y esperar tu perdón.</p>
+
+            <p>Quisiera pedirte esa disculpa que no la pude hacer desde ese último día. Sentía ya todo perdido y la verdad lo siento mucho.</p>
+
+            <p>Aunque yo no demuestro nada, quiero que sepas que siempre llevo ese dolor de haberte perdido y no sé qué hacer. Supongo que serías mucho más feliz. Que yo me equivoqué, lo acepto. Y la verdad, me duele.</p>
+
+            <div class="divider"></div>
+
+            <p>Bueno, pasando de tema... quiero decirte que la verdad nunca había hecho esto con otra niña.</p>
+
+            <p class="em">Recuerdo esos días cuando nos abrazábamos, nos veíamos a escondidas jejeje... cuando salté de tu techo porque llegaron tus papás. Recuerdo ese día en la camioneta escuchando música. Oh, ese día que salimos a dar vueltas en las bicicletas... te veías hermosa. Pensé que estaba soñando, pero era realidad. Todo en serio.</p>
+
+            <p><span class="highlight">Esme</span>, me gustaría ir juntos a la playa para pasar esa semana juntos y amarte. Quisiera darte todo mi cariño, caminar por toda la orilla de la playa, ver las estrellas de noche, salir a caminar, llevarte a comer un postre. Se me antojan tantas cosas de hacer contigo que ya no sé lo que quiero, que debo de hacer para estar una última vez contigo.</p>
+
+            <p>Mi princesa de ojos hermosos ❤️</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="date">
+            <span>16 - Mayo - 2026</span><br/>
+            <span class="name">Te quiere, Karol ❤️</span>
+        </div>
+
+        <div class="big-heart">💖</div>
+    </div>
+
+    <script>
+        // Generar corazones flotando
+        const container = document.getElementById('heartsContainer');
+        const heartSymbols = ['❤️', '💖', '💗', '💕', '♥️', '💘'];
+
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            heart.style.animationDelay = (Math.random() * 10) + 's';
+            container.appendChild(heart);
+        }
+    </script>
+
+</body>
+</html>
